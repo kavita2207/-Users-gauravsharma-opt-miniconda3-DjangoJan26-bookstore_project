@@ -3,10 +3,23 @@
 {% block content %}
 <h2>Welcome to Our Bookstore</h2>
 
-<p>
-This is a small  bookstore.
-we provide  wide range of books.
-We love books and reading.
-</p>
+{% if user.is_authenticated %}
+  <p>Welcome, <strong>{{ user.first_name|default:user.username }}</strong>!</p>
+  <p>This is a small bookstore. We provide a wide range of books. We love books and reading.</p>
+  
+  <h3>Quick Links:</h3>
+  <ul>
+    <li><a href="{% url 'blog_list' %}">📖 Read Blog</a></li>
+    <li><a href="{% url 'books' %}">📚 View Books</a></li>
+    <li><a href="{% url 'user_profile' %}">👤 My Profile</a></li>
+    <li><a href="{% url 'about' %}">ℹ️ About Us</a></li>
+    <li><a href="/accounts/logout/">🚪 Logout</a></li>
+  </ul>
+{% else %}
+  <p>This is a small bookstore. We provide a wide range of books. We love books and reading.</p>
+  <p><a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Register</a> to continue.</p>
+{% endif %}
+
 {% endblock %}
+
 

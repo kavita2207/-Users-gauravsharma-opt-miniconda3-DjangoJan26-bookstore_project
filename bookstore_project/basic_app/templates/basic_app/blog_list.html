@@ -1,0 +1,12 @@
+{% extends "basic_app/base.html" %}
+
+{% block body_block %}
+<h2>Blog</h2>
+
+{% for post in posts %}
+    <h3>
+        <a href="/blog/{{ post.id }}/">{{ post.title }}</a>
+    </h3>
+{% endfor %}
+{% endblock %}
+

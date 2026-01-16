@@ -1,0 +1,43 @@
+{% extends "basic_app/base.html" %}
+
+{% block content %}
+<h2>👤 My Profile</h2>
+
+<div style="border: 1px solid #ccc; padding: 15px; margin: 20px 0; border-radius: 5px;">
+  <h3>User Information</h3>
+  <p><strong>Name:</strong> {{ user.first_name|default:"Not provided" }}</p>
+  <p><strong>Username:</strong> {{ user.username }}</p>
+  <p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+  <p><strong>Member Since:</strong> {{ user.date_joined|date:"M d, Y" }}</p>
+</div>
+
+<div style="border: 1px solid #ddd; padding: 15px; margin: 20px 0; border-radius: 5px; background-color: #f9f9f9;">
+  <h3>📊 Blog Statistics</h3>
+  <p><strong>Total Blog Posts:</strong> <span style="font-size: 24px; color: #007bff;">{{ posts.count }}</span></p>
+  <p>You have written <strong>{{ posts.count }}</strong> blog post{{ posts.count|pluralize }} so far.</p>
+</div>
+
+{% if posts %}
+  <div style="margin: 20px 0;">
+    <h3>📝 Your Recent Posts</h3>
+    <ul>
+    {% for post in posts %}
+      <li>
+        <strong><a href="{% url 'blog_detail' post.id %}">{{ post.title }}</a></strong>
+        <br>
+        <small style="color: #666;">Posted on {{ post.created_at|date:"M d, Y" }}</small>
+      </li>
+    {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <div style="background-color: #e7f3ff; padding: 15px; border-radius: 5px; margin: 20px 0;">
+    <p>You haven't written any blog posts yet. <a href="{% url 'blog_list' %}">Start writing!</a></p>
+  </div>
+{% endif %}
+
+<div style="margin: 20px 0;">
+  <a href="{% url 'home' %}" style="display: inline-block; background-color: #6c757d; color: white; padding: 10px 20px; border-radius: 5px; text-decoration: none;">← Back to Home</a>
+</div>
+
+{% endblock %}
